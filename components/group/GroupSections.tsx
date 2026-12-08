@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, AudioLines, BellRing, CalendarCheck, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AudioLines, BellRing, CalendarCheck, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoPhone } from "@/components/hilink/DemoPhone";
 import { ButtonLink } from "@/components/ui/Button";
 import { divisions, facilityTypes, groupHero, platforms } from "@/data/group";
 import { brandMotto } from "@/data/company";
 import { hqDepartments } from "@/data/corporate";
+import { pressDate, pressLatest } from "@/data/press";
 import { photoRef } from "@/lib/photos";
 import { PlatformIcon } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
@@ -271,6 +272,7 @@ export function PlatformSuite() {
 /** 회사 — 철학 · 본사 조직 요약 (상세는 /company) */
 export function CompanyTeaser() {
   const hq = photoRef("group-headquarters");
+  const latestPress = pressLatest(1).at(0);
   return (
     <section className="bg-white py-24 lg:py-32" aria-labelledby="company-title">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -297,6 +299,28 @@ export function CompanyTeaser() {
                 </dd>
               </div>
             ))}
+            {/* 언론 보도 — 가장 최근 1건, 한 줄 (매체 · 날짜 · 원문 링크). 제목 · 전체 목록은 /company#press · /press */}
+            {latestPress && (
+              <div className="grid gap-1 border-b border-line py-5 sm:grid-cols-[8.5rem_1fr] sm:items-center sm:gap-6">
+                <dt className="text-sm font-bold text-accent">언론 보도</dt>
+                <dd className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[1.0625rem] font-semibold text-ink">
+                  <span>
+                    {latestPress.outlet} · <time dateTime={latestPress.date}>{pressDate(latestPress)}</time>
+                  </span>
+                  <a
+                    href={latestPress.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-navy"
+                  >
+                    <span className="sr-only">{latestPress.title} — </span>
+                    <span className="link-underline">기사 보기</span>
+                    <ArrowUpRight className="size-4" aria-hidden />
+                    <span className="sr-only">(새 창)</span>
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
           <Link href="/company" className="group mt-8 inline-flex items-center gap-2 font-semibold text-navy">
             회사소개 보기 <ArrowRight className="btn-arrow size-4" aria-hidden />

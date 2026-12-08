@@ -1,10 +1,24 @@
 # WORK_STATUS — 어느 PC에서든 이 파일을 먼저 읽는다
 
-마지막 갱신: 2026-11-20 · 노트북 로컬 세션
+마지막 갱신: 2026-12-09 · 로컬 세션
 
 전역 운영 규칙(자동 sync·자동 commit/push·안전 규칙)은 `~/.claude/CLAUDE.md`,
 정본은 `dazim-hilink-integration` → `docs/development/CLAUDE_GLOBAL_WORKFLOW.md`.
 세션 시작 시 SessionStart 훅이 fetch·안전한 ff-only pull·이 문서 읽기를 자동 수행한다.
+
+## 2026-12-09 — 언론 보도 싣기 (대표 12/09 "본사 홈페이지에도 넣을 수 있도록", hilink-website 와 같은 구조)
+
+- 상태: **로컬 `main` 에 커밋만 함 — 푸시 · 운영 반영 전** (로컬 검수 세션이 확인 뒤 푸시). Codex 검수 왕복은 거치지 않음.
+- 한 곳에서 관리: `data/press.ts` `PRESS` 배열에 한 건씩 추가(날짜로 자동 정렬). 지금 1건(산학뉴스 2026-11-09).
+  매체 · 날짜 · 원문 제목 · 원문 링크만 싣고, 기사 본문 · 사진 · 기사 속 숫자는 옮기지 않는다.
+- 보이는 곳 (맨 위에 두지 않음 — 대표 12/09):
+  - 회사소개 `/company` — 마지막 칸 '언론 보도'(회사 개요 다음, 문의 위). 최근 3건(`COMPANY_PRESS_MAX`), 더 있으면 '전체 보기 (N건)'.
+  - `/press` — 전체 목록, 연도별 묶음 · 최신순. 연도가 2개 이상이면 연도 바로가기가 생긴다.
+  - 홈 '회사' 칸(`CompanyTeaser`) — 가장 최근 1건 한 줄(매체 · 날짜 · 기사 보기, 제목은 싣지 않음).
+  - 푸터 '회사' 묶음 '언론 보도' · sitemap `/press` — 보도가 1건 이상일 때만.
+- 부품: `components/ui/PressList.tsx` (회사 개요와 같은 선 목록, 색은 토큰만).
+- 검증: typecheck · lint · build 통과(`/press` 정적 생성). 로컬 `next start` 로 390 · 1440 에서 회사소개 · /press · 홈 확인 — 가로 스크롤 0, 글자 겹침 0, 콘솔 오류 0.
+- 다음: 푸시 뒤 운영(www.dagym-in.co.kr)에서 `/press` · `/company#press` · sitemap 확인.
 
 ## 2026-11-20 — 구글에서 '회사소개'가 홈보다 먼저 나옴 → 홈 제목·설명 보강 (대표 요청)
 

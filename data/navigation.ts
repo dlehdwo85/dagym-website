@@ -1,4 +1,5 @@
 import { businessAreas } from "./business";
+import { PRESS } from "./press";
 import { publishedProjects } from "./projects";
 
 export type NavChild = { label: string; href: string };
@@ -6,6 +7,8 @@ export type NavItem = { label: string; en: string; href: string; mega?: "busines
 
 /** 운영 사례는 확인된 현장이 있을 때만 메뉴에 노출 */
 const hasProjects = publishedProjects.length > 0;
+/** 언론 보도는 등록된 보도가 있을 때만 푸터에 노출 (data/press.ts) */
+const hasPress = PRESS.length > 0;
 
 export const mainNav: NavItem[] = [
   { label: "회사소개", en: "Company", href: "/company" },
@@ -35,6 +38,7 @@ export const footerNav: { title: string; links: { label: string; href: string }[
       { label: "HILINK", href: "/hilink" },
       ...(hasProjects ? [{ label: "운영실적", href: "/projects" }] : []),
       { label: "자주 묻는 질문", href: "/insight" },
+      ...(hasPress ? [{ label: "언론 보도", href: "/press" }] : []),
     ],
   },
   {

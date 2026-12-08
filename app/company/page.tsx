@@ -6,9 +6,11 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { HqManagement } from "@/components/home/HqManagement";
 import { Reveal } from "@/components/motion/Reveal";
+import { PressList } from "@/components/ui/PressList";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { brandMotto, companyCta, companyHero, mainBusinessLine, principles, whatWeDo, whyDagym } from "@/data/company";
 import { certifications, company, history, isVerified, partners } from "@/data/config";
+import { COMPANY_PRESS_MAX, PRESS, pressLatest } from "@/data/press";
 import { photoRef } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 
@@ -32,6 +34,7 @@ export default function CompanyPage() {
   ];
   const visibleInfo = infoRows.filter(([, v]) => isVerified(v));
   const photo = photoRef("visual-company-atrium");
+  const pressShown = pressLatest(COMPANY_PRESS_MAX);
 
   return (
     <>
@@ -203,6 +206,33 @@ export default function CompanyPage() {
           </dl>
         </div>
       </section>
+
+      {/* 언론 보도 (대표 2026-12-09: 맨 위에 둘 필요 없음 → 페이지 마지막 칸, 문의 위).
+          최근 COMPANY_PRESS_MAX 건만 보이고 더 있으면 [전체 보기]. 전체는 /press.
+          매체 · 날짜 · 원문 제목 · 원문 링크만, 기사 본문 · 사진은 옮기지 않음 (data/press.ts) */}
+      {pressShown.length > 0 && (
+        <section id="press" className="scroll-mt-24 border-t border-line bg-white" aria-labelledby="press-title">
+          <div className="container-x grid gap-10 py-20 lg:grid-cols-12 lg:py-28">
+            <div className="lg:col-span-4">
+              <p className="eyebrow">PRESS</p>
+              <h2 id="press-title" className="t-h2 mt-3">
+                언론 보도
+              </h2>
+              <p className="t-small mt-4 max-w-xs break-keep text-muted">기사를 누르면 원문이 새 창에서 열립니다.</p>
+            </div>
+            <div className="min-w-0 lg:col-span-8">
+              <PressList items={pressShown} />
+              {PRESS.length > pressShown.length && (
+                <p className="mt-8">
+                  <Link href="/press" className="group inline-flex items-center gap-2 font-semibold text-navy">
+                    언론 보도 전체 보기 ({PRESS.length}건) <ArrowRight className="btn-arrow size-4" aria-hidden />
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <CTASection
         eyebrow={companyCta.eyebrow}
