@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, AudioLines, BellRing, CalendarCheck, Sparkles
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoPhone } from "@/components/hilink/DemoPhone";
 import { ButtonLink } from "@/components/ui/Button";
-import { divisions, facilityTypes, groupHero, platforms } from "@/data/group";
+import { businessDivisions, divisions, facilityTypes, groupHero, platforms } from "@/data/group";
 import { brandMotto } from "@/data/company";
 import { hqDepartments } from "@/data/corporate";
 import { pressDate, pressLatest } from "@/data/press";
@@ -12,22 +12,18 @@ import { photoRef } from "@/lib/photos";
 import { PlatformIcon } from "@/components/ui/Logo";
 import { cn } from "@/lib/cn";
 
-/** 기업형 Hero — 도시 전경 위 네이비 그라데이션, 회사명 · 두 사업 부문을 먼저 */
+/** 기업형 Hero — 실제 운영 단지 사진 위 네이비 그라데이션, 회사명 · 네 사업부를 먼저 (대표 12/19 개편) */
 export function GroupHero() {
-  const img = photoRef(groupHero.image);
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-white" aria-labelledby="hero-title">
-      {img && (
-        <Image src={img.src} alt={img.alt} fill priority sizes="100vw" className="-z-20 object-cover object-[70%_center]" />
-      )}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/10" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy-deep/80 to-transparent" />
-      <div className="container-x flex min-h-[640px] flex-col justify-end pb-16 pt-36 lg:min-h-[760px] lg:pb-24">
-        <Reveal className="max-w-3xl">
-          {/* 2026-11-20: 회사 이름(주식회사 다짐)을 h1 안에 넣어 구글이 홈을 '다짐' 검색의 대표 화면으로 보게 함 — 보이는 모양은 그대로 */}
+      <Image src={groupHero.image} alt={groupHero.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover object-[65%_center]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-navy-deep/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-deep/95 lg:via-navy-deep/75 lg:to-navy-deep/20" />
+      <div className="container-x flex min-h-[640px] flex-col justify-end pb-0 pt-36 lg:min-h-[760px]">
+        <Reveal className="max-w-3xl pb-14 lg:pb-20">
+          {/* 2026-11-20: 회사 이름(주식회사 다짐)을 h1 안에 넣어 구글이 홈을 '다짐' 검색의 대표 화면으로 보게 함 */}
           <h1 id="hero-title">
             <span className="block text-sm font-semibold tracking-[0.08em] text-accent-on-dark">{groupHero.eyebrow}</span>
-            <span className="mt-5 block break-keep text-[2.5rem] font-bold leading-[1.15] tracking-[-0.035em] sm:whitespace-pre-line lg:text-[4rem]">
+            <span className="mt-5 block whitespace-pre-line break-keep text-[1.875rem] font-bold leading-[1.22] tracking-[-0.035em] sm:text-[2.5rem] lg:text-[3.5rem]">
               {groupHero.title}
             </span>
           </h1>
@@ -40,26 +36,33 @@ export function GroupHero() {
             ))}
           </div>
         </Reveal>
-        {/* 사업 부문 요약 띠 */}
-        <Reveal delay={0.12} className="mt-16 grid gap-px overflow-hidden rounded-[4px] border border-white/15 bg-white/15 sm:grid-cols-2 lg:mt-20">
-          {divisions.map((d) => (
-            <a key={d.no} href="#divisions" className="group bg-navy-deep/70 p-6 backdrop-blur-sm transition-colors hover:bg-navy-deep/90 lg:p-7">
-              <p className="flex items-center gap-3 text-sm">
-                <span className="font-bold text-accent-on-dark">{d.no}</span>
-                <span className="label-en text-white/60">{d.en}</span>
-              </p>
-              <p className="mt-2 flex items-center justify-between text-xl font-bold">
-                {d.title}
-                <ArrowRight className="btn-arrow size-5 text-white/60" aria-hidden />
-              </p>
-              <p className="mt-1.5 text-sm text-white/65">{d.units.map((u) => u.name).join(" · ")}</p>
-            </a>
+      </div>
+      {/* 네 사업부 띠 — 사진 아래 네이비 면 위 (휴대폰에서 글자와 겹치지 않게 따로 둠) */}
+      <div className="border-t border-white/15 bg-navy-deep/85">
+        <ul className="container-x grid grid-cols-2 lg:grid-cols-4">
+          {businessDivisions.map((d, i) => (
+            <li key={d.key} className={cn("border-white/15 py-5 lg:py-7", i % 2 === 1 && "border-l pl-4 lg:pl-6", i >= 2 && "border-t lg:border-t-0", i === 2 && "lg:border-l lg:pl-6")}>
+              <a href={`#division-${d.key}`} className="group block">
+                <p className="flex items-center gap-1.5 text-base font-bold sm:text-lg">
+                  <span className="group-hover:underline group-hover:underline-offset-4">{d.title}</span>
+                  <ArrowRight className="btn-arrow size-4 text-white/60" aria-hidden />
+                </p>
+                <p className="mt-1 break-keep text-[13px] text-white/65 sm:text-sm">{heroUnits[d.key]}</p>
+              </a>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
     </section>
   );
 }
+
+const heroUnits: Record<string, string> = {
+  operation: "커뮤니티 · 기업 · 호텔 시설 위탁운영",
+  solution: "HILINK · work-in",
+  systems: "안면인식 단말기 · CCTV · 주차관제",
+  scent: "ODESTAY 공간 향기 관리",
+};
 
 /** 사업 구조 — 주식회사 다짐 아래 두 부문 */
 export function BusinessStructure() {

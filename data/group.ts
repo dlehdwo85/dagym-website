@@ -1,4 +1,5 @@
 import type { PhotoId } from "./photos";
+import type { Slide } from "@/components/group/PhotoSlider";
 
 /**
  * 기업형 홈 — 사업 부문 구조 (시설 운영 · 플랫폼)
@@ -7,12 +8,14 @@ import type { PhotoId } from "./photos";
 
 export const groupHero = {
   eyebrow: "DAGYM · 주식회사 다짐",
-  title: "공간을 운영하고,\n운영을 플랫폼으로 연결합니다.",
-  lead: "주식회사 다짐은 공동주택 · 오피스텔 · 호텔 · 산업단지 등 다양한 시설을 운영하고, HILINK와 work-in으로 운영과 업무의 방식을 바꿉니다.",
-  image: "group-hero-district" as PhotoId,
+  title: "시설 운영부터 소프트웨어,\n보안 시스템과 공간 향기까지.",
+  lead: "주식회사 다짐은 시설 위탁운영, 운영 소프트웨어, 안면인식 · CCTV 보안 시스템, 공간 향기 관리까지 네 개 사업부가 함께 맡습니다.",
+  /** 실제 운영 단지 라운지 카페 (단지 카페 상표는 지움) — 대표 12/19 'AI 느낌 최소화' */
+  image: "/images/group/hero-lounge.webp",
+  imageAlt: "다짐이 운영하는 공동주택 커뮤니티 라운지 카페",
   ctas: [
-    { label: "사업 부문 보기", href: "#divisions" },
-    { label: "운영 상담 문의", href: "/contact?type=operation" },
+    { label: "사업 문의하기", href: "/contact" },
+    { label: "사업 분야 보기", href: "#divisions" },
   ],
 };
 
@@ -94,5 +97,77 @@ export const platforms: Platform[] = [
     features: ["음성으로 업무 등록", "정확한 시간 알림", "업무 = 일정 캘린더", "AI 정리 · 요약"],
     status: "coming-soon",
     logo: platformLogos.workin,
+  },
+];
+
+/**
+ * 홈 — 네 사업부 (대표 12/18 개편 시안 · 12/19 '홈페이지에 반영')
+ * 사진은 사업부마다 한 장씩 넘겨 보여 준다(PhotoSlider).
+ *  - 시설운영: 실제 운영 단지 사진(워크인 자료실 '다짐홈페이지' 등), 기구 · 단지 상표는 지움
+ *  - 시설시스템: 첫 장은 AI 도움을 받은 예시 이미지(캡션에 '예시 이미지' 표시), 나머지는 협력사 제품 사진(상표 가림 — 대표 12/18 지시)
+ *  - 향기: 제품 시안 이미지(사진 아래 '실제와 다를 수 있음' 표시)
+ */
+export type BusinessDivision = {
+  key: string;
+  title: string;
+  sub?: string;
+  body: string;
+  items: string[];
+  link: { label: string; href: string; external?: boolean };
+  slides: Slide[];
+  note?: string;
+};
+
+const D = "/images/divisions";
+
+export const businessDivisions: BusinessDivision[] = [
+  {
+    key: "operation",
+    title: "시설운영사업부",
+    body: "수영장 · 피트니스 · 골프 · 게스트하우스 · 독서실 등 주민 공동시설과 기업 · 호텔 부대시설을 인력 · 프로그램 · 정산까지 위탁 운영합니다.",
+    items: ["커뮤니티 시설 위탁운영", "기업 · 호텔 부대시설 운영", "운영 진단 · 컨설팅", "시설 · 기구 지원"],
+    link: { label: "시설운영사업부 보기", href: "/business" },
+    slides: [
+      { src: `${D}/ops-pool.webp`, alt: "다짐이 운영하는 단지의 실내 수영장", caption: "실내 수영장" },
+      { src: `${D}/ops-fitness.webp`, alt: "러닝머신이 줄지어 놓인 커뮤니티 피트니스센터", caption: "피트니스" },
+      { src: `${D}/ops-pilates.webp`, alt: "리포머 기구가 놓인 필라테스실", caption: "필라테스", position: "60% center" },
+      { src: `${D}/ops-golf.webp`, alt: "타석이 나란히 있는 실내 골프 연습장", caption: "실내 골프 연습장" },
+      { src: `${D}/ops-guesthouse.webp`, alt: "거실과 주방이 있는 게스트하우스 객실", caption: "게스트하우스" },
+      { src: `${D}/ops-library.webp`, alt: "책장과 열람 테이블이 있는 작은도서관", caption: "작은도서관" },
+      { src: `${D}/ops-lounge.webp`, alt: "창가에 의자가 놓인 커뮤니티 라운지", caption: "라운지" },
+    ],
+  },
+  {
+    key: "solution",
+    title: "솔루션사업부",
+    body: "현장 운영을 데이터로 관리하는 소프트웨어를 공급합니다. 입주민 회원 · 예약 · 출입 · 정산과 회사 업무 · 일정을 하나로 연결합니다.",
+    items: ["HILINK — 입주민 커뮤니티 운영 플랫폼", "work-in — 회사 업무 · 일정 플랫폼", "구축 · 납품 · 유지보수"],
+    link: { label: "HILINK 보기", href: "/hilink" },
+    slides: [],
+  },
+  {
+    key: "systems",
+    title: "시설시스템사업부",
+    sub: "주식회사 다짐 하이링크 지점",
+    body: "안면인식 단말기와 출입 게이트, CCTV, 주차관제 장비를 공급 · 설치하고, 설치한 시스템을 유지보수합니다.",
+    items: ["안면인식 단말기 · 출입통제", "CCTV 설치", "주차관제", "유지보수"],
+    link: { label: "시설시스템 문의하기", href: "/contact" },
+    slides: [
+      { src: `${D}/sys-gate-site.webp`, alt: "커뮤니티 입구의 안면인식 출입 게이트 (예시 이미지)", caption: "안면인식 출입 게이트 · 예시 이미지" },
+      { src: `${D}/sys-face-terminal.webp`, alt: "안면인식 출입 단말기", caption: "안면인식 단말기", fit: "contain" },
+      { src: `${D}/sys-speed-gate.webp`, alt: "스피드 게이트", caption: "스피드 게이트", fit: "contain" },
+      { src: `${D}/sys-cctv.webp`, alt: "CCTV 카메라", caption: "CCTV 카메라", fit: "contain" },
+      { src: `${D}/sys-parking.webp`, alt: "주차장 입구의 주차 차단기", caption: "주차 차단기", position: "20% center" },
+    ],
+  },
+  {
+    key: "scent",
+    title: "향기사업부",
+    sub: "브랜드 ODESTAY",
+    body: "매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리하는 서비스를 준비하고 있습니다.",
+    items: ["공간 향기 관리", "기기 설치", "오일 보충 · 정기 점검", "구독 · 렌탈"],
+    link: { label: "ODESTAY 사이트 보기", href: "https://www.odestay.com", external: true },
+    slides: [{ src: `${D}/scent-lineup.webp`, alt: "ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대", caption: "오드타워 · 오드월 블랙 · 오드월 화이트" }],
+    note: "제품 시안 이미지 · 실제와 다를 수 있음",
   },
 ];
