@@ -60,7 +60,7 @@ export const company = {
   phone: "1555-2564" as Verifiable<string>,
   fax: TODO_VERIFY as Verifiable<string>,
   email: "dagym-in@naver.com" as Verifiable<string>,
-  address: "경기도 용인시 기흥구 강남서로9, 8층" as Verifiable<string>,
+  address: "경기도 용인시 기흥구 강남서로 9, 7층" as Verifiable<string>,
   /** 공식 홈페이지 (canonical 도메인) */
   website: "https://www.dagym-in.co.kr",
   founded: TODO_VERIFY as Verifiable<string>,
