@@ -164,7 +164,7 @@ export const businessDivisions: BusinessDivision[] = [
     key: "scent",
     title: "향기사업부",
     sub: "브랜드 ODESTAY",
-    body: "매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리하는 서비스를 준비하고 있습니다.",
+    body: "매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리합니다.",
     items: ["공간 향기 관리", "기기 설치", "오일 보충 · 정기 점검", "구독 · 렌탈"],
     link: { label: "ODESTAY 사이트 보기", href: "https://www.odestay.com", external: true },
     slides: [{ src: `${D}/scent-lineup.webp`, alt: "ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대", caption: "오드타워 · 오드월 블랙 · 오드월 화이트" }],
