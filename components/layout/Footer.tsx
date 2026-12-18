@@ -4,8 +4,15 @@ import { TrackedLink } from "@/components/ui/TrackedLink";
 import { footerNav } from "@/data/navigation";
 import { Logo } from "@/components/ui/Logo";
 
-/** 문의 링크만 contact_click(footer) 을 남긴다 */
+/** 문의 링크만 contact_click(footer) 을 남긴다 · 바깥 사이트(ODESTAY 등)는 새 탭 */
 function TrackedLinkOrLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
   return href.startsWith("/contact") ? (
     <TrackedLink href={href} location="footer" className={className}>
       {children}
