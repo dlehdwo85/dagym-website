@@ -257,6 +257,16 @@
   }
 }
 
+/* 사업부 사진 넘김 — 다음 사진까지 남은 시간 막대 (components/group/PhotoSlider.tsx) */
+@keyframes slider-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
