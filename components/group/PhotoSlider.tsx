@@ -30,12 +30,12 @@ type Props = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * 사업부 사진 — 한 장씩 보여 주고 자동(5초) · 끌어서 · 버튼으로 넘긴다 (대표 12/19 "한 장만 보이게, 자동 또는 드래그로 넘어가게")
+ * 사업부 사진 — 한 장씩 보여 주고 자동(4.5초, 대표 12/20 "넘어가는 시간 아주 약간만 줄이기") · 끌어서 · 버튼으로 넘긴다 (대표 12/19 "한 장만 보이게, 자동 또는 드래그로 넘어가게")
  * - 마우스를 올리거나, 키보드 초점이 있거나, 누르고 있거나, 화면에 30% 미만으로 보이거나, 정지 버튼을 누르면 멈춘다.
  * - 움직임 줄이기 설정이면 자동 넘김을 끈다. 끝에서 처음으로 돌아갈 때는 사진을 훑지 않고 바로 바꾼다.
  * - 서버 · 클라이언트 DOM 구조는 같게 유지한다(hydration 오류 방지).
  */
-export function PhotoSlider({ slides, interval = 5000, label, note, sizes = "(min-width: 1024px) 58vw, 100vw", className }: Props) {
+export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(min-width: 1024px) 58vw, 100vw", className }: Props) {
   const n = slides.length;
   const multi = n > 1;
   const [i, setI] = useState(0);
