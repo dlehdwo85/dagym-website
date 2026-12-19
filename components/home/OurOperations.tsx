@@ -73,7 +73,9 @@ function PortfolioCard({ p, i, priority }: { p: PortfolioProject; i: number; pri
  */
 export function OurOperations({ showLink = true, asPage = false }: { showLink?: boolean; asPage?: boolean }) {
   if (portfolio.length === 0) return null;
-  const items = portfolio.map((p, i) => (
+  // 홈은 4열 3줄(12곳)만 — 마지막 줄에 한 곳만 남는 빈 칸을 만들지 않는다. 전체는 운영실적 페이지에서.
+  const list = asPage ? portfolio : portfolio.slice(0, 12);
+  const items = list.map((p, i) => (
     <li key={p.slug} className={cn(asPage ? "" : "w-[78vw] max-w-[22rem] shrink-0 snap-start md:w-auto md:max-w-none")}>
       <Reveal delay={(i % 4) * 0.05}>
         <PortfolioCard p={p} i={i} priority={asPage && i < 4} />
@@ -111,7 +113,7 @@ export function OurOperations({ showLink = true, asPage = false }: { showLink?: 
       ) : (
         <div className="mt-12 lg:mt-16">
           <ScrollRail
-            count={portfolio.length}
+            count={list.length}
             label="운영 단지 목록 — 옆으로 넘겨 보기"
             className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 md:mx-auto md:grid md:max-w-[80rem] md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:overflow-visible md:px-8 lg:grid-cols-4 lg:gap-x-8 xl:px-10"
             controlsClassName="md:hidden"

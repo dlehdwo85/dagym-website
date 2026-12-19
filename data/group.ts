@@ -129,9 +129,9 @@ export const businessDivisions: BusinessDivision[] = [
     link: { label: "시설운영사업부 보기", href: "/business" },
     slides: [
       { src: `${D}/ops-pool.webp`, alt: "다짐이 운영하는 단지의 실내 수영장", caption: "실내 수영장" },
-      { src: `${D}/ops-fitness.webp`, alt: "러닝머신이 줄지어 놓인 커뮤니티 피트니스센터", caption: "피트니스" },
+      { src: `${D}/ops-fitness-v2.webp`, alt: "창가를 따라 유산소 기구가 놓인 커뮤니티 피트니스센터", caption: "피트니스" },
       { src: `${D}/ops-pilates.webp`, alt: "리포머 기구가 놓인 필라테스실", caption: "필라테스", position: "60% center" },
-      { src: `${D}/ops-golf.webp`, alt: "타석이 나란히 있는 실내 골프 연습장", caption: "실내 골프 연습장" },
+      { src: `${D}/ops-golf-v2.webp`, alt: "스크린 타석이 길게 이어진 실내 골프 연습장", caption: "실내 골프 연습장" },
       { src: `${D}/ops-guesthouse.webp`, alt: "거실과 주방이 있는 게스트하우스 객실", caption: "게스트하우스" },
       { src: `${D}/ops-library.webp`, alt: "책장과 열람 테이블이 있는 작은도서관", caption: "작은도서관" },
       { src: `${D}/ops-lounge.webp`, alt: "창가에 의자가 놓인 커뮤니티 라운지", caption: "라운지" },

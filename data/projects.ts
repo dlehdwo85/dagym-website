@@ -30,6 +30,7 @@ const img = (slug: string) => `/images/projects/${slug}.jpg`;
 
 const allProjects: PortfolioProject[] = (
   [
+    { slug: "uiwang-daebang-dietre-central", name: "의왕 대방 디에트르 센트럴", imageSource: "official-rendering", imagePosition: "50% 55%" },
     { slug: "hillstate-prugio-juan", name: "힐스테이트푸르지오 주안", imageSource: "official-perspective", imagePosition: "45% 55%" },
     { slug: "osan-the-sharp-elifore", name: "오산더샵엘리포레", imageSource: "official-rendering", imagePosition: "50% 50%" },
     { slug: "osan-raon-private-suite", name: "오산라온프라이빗스위트", imageSource: "official-perspective", imagePosition: "58% 50%" },
