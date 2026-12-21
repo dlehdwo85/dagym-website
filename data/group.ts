@@ -156,7 +156,7 @@ export const businessDivisions: BusinessDivision[] = [
       { src: `${D}/sys-gate-v3.webp`, alt: "피트니스센터 입구의 안면인식 스피드 게이트 (예시 이미지)", caption: "안면인식 스피드 게이트 · 예시 이미지" },
       { src: `${D}/sys-terminal-v3.webp`, alt: "자동문 옆 벽에 단 안면인식 출입 단말기 (예시 이미지)", caption: "안면인식 단말기 · 예시 이미지" },
       { src: `${D}/sys-cctv-v3.webp`, alt: "커뮤니티 복도 천장의 CCTV 카메라 (예시 이미지)", caption: "CCTV · 예시 이미지" },
-      { src: `${D}/sys-parking-v3.webp`, alt: "지하주차장 진입로의 접이식 차단기와 차량번호 인식 카메라 (예시 이미지)", caption: "주차 차단기 · 차량번호 인식 · 예시 이미지" },
+      { src: `${D}/sys-parking-v4.webp`, alt: "지하주차장 진입로 위의 차단기와 차량번호 인식 카메라 (예시 이미지)", caption: "주차 차단기 · 차량번호 인식 · 예시 이미지" }, // 대표 12/21: 접이식 관절이 이상함 → 곧은 차단봉(v4)
       { src: `${D}/sys-desk-v3.webp`, alt: "커뮤니티센터 관리 데스크와 CCTV 화면 (예시 이미지)", caption: "관리 데스크 · 예시 이미지" },
     ],
   },

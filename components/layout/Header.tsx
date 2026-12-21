@@ -13,9 +13,9 @@ import { cn } from "@/lib/cn";
 import { platforms } from "@/data/group";
 import { PlatformIcon } from "@/components/ui/Logo";
 
-export type MegaBusiness = { href: string; no: string; title: string; en: string; line: string; group: "core1" | "core2" | "support"; image?: { src: string; alt: string } };
+export type MegaBusiness = { href: string; no: string; title: string; en: string; line: string; group: "core1" | "core2" | "scent" | "support"; image?: { src: string; alt: string }; external?: boolean };
 
-const groupLabel: Record<MegaBusiness["group"], string> = { core1: "CORE 01 · 커뮤니티 운영", core2: "CORE 02 · HILINK 플랫폼", support: "SUPPORTING SERVICE" };
+const groupLabel: Record<MegaBusiness["group"], string> = { core1: "CORE 01 · 커뮤니티 운영", core2: "CORE 02 · HILINK 플랫폼", scent: "공간 향기 · ODESTAY", support: "SUPPORTING SERVICE" };
 
 type Props = { business: MegaBusiness[] };
 
@@ -157,7 +157,7 @@ export function Header({ business }: Props) {
                 <div className="container-x grid grid-cols-12 gap-10 py-10">
                   <div className="col-span-3">
                     <p className="eyebrow">사업영역</p>
-                    <p className="mt-3 text-[1.375rem] font-bold leading-snug tracking-[-0.02em]">커뮤니티를 운영하고,<br />운영 플랫폼을 공급합니다.</p>
+                    <p className="mt-3 text-[1.375rem] font-bold leading-snug tracking-[-0.02em]">커뮤니티를 운영하고,<br />운영 플랫폼과 공간 향기를<br />공급합니다.</p>
                     <Link href="/business" className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-navy">
                       사업영역 전체 보기 <ArrowRight className="btn-arrow size-4" aria-hidden />
                     </Link>
@@ -168,6 +168,7 @@ export function Header({ business }: Props) {
                         {b.group !== business[i - 1]?.group && <p className="pb-1 text-xs font-bold tracking-[0.08em] text-accent">{groupLabel[b.group]}</p>}
                         <Link
                           href={b.href}
+                          {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           onMouseEnter={() => setPreview(i)}
                           onFocus={() => setPreview(i)}
                           className={cn("group flex items-center gap-4", b.group === "support" ? "py-2.5" : "py-3.5")}
@@ -283,7 +284,7 @@ function MobileMenu({ onClose, isActive, business }: { onClose: () => void; isAc
                   {business.map((c, i) => (
                     <li key={c.href}>
                       {c.group !== business[i - 1]?.group && <p className="pb-1 pl-1 pt-2 text-[11px] font-bold tracking-[0.08em] text-accent">{groupLabel[c.group]}</p>}
-                      <Link href={c.href} onClick={onClose} className="flex min-h-11 items-center gap-3 pl-1 text-[0.9375rem] text-body">
+                      <Link href={c.href} onClick={onClose} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="flex min-h-11 items-center gap-3 pl-1 text-[0.9375rem] text-body">
                         {c.title}
                       </Link>
                     </li>
