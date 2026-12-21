@@ -151,7 +151,7 @@ export const businessDivisions: BusinessDivision[] = [
     sub: "주식회사 다짐 하이링크 지점",
     body: "안면인식 단말기와 출입 게이트, CCTV, 주차관제 장비를 공급 · 설치하고, 설치한 시스템을 유지보수합니다.",
     items: ["안면인식 단말기 · 출입통제", "CCTV 설치", "주차관제", "유지보수"],
-    link: { label: "시설시스템 문의하기", href: "/contact" },
+    link: { label: "시설시스템사업부 보기", href: "/business/facility-system" },
     slides: [
       { src: `${D}/sys-gate-v3.webp`, alt: "피트니스센터 입구의 안면인식 스피드 게이트 (예시 이미지)", caption: "안면인식 스피드 게이트 · 예시 이미지" },
       { src: `${D}/sys-terminal-v3.webp`, alt: "자동문 옆 벽에 단 안면인식 출입 단말기 (예시 이미지)", caption: "안면인식 단말기 · 예시 이미지" },

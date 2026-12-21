@@ -28,7 +28,7 @@ export const mainNav: NavItem[] = [
 export const footerNav: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "사업영역",
-    links: [...businessAreas.map((b) => ({ label: b.title, href: b.href })), { label: "ODESTAY 공간 향기 관리", href: "https://www.odestay.com" }],
+    links: [...businessAreas.map((b) => ({ label: b.title, href: b.href })), { label: "시설시스템 (안면인식 · CCTV · 주차관제)", href: "/business/facility-system" }, { label: "ODESTAY 공간 향기 관리", href: "https://www.odestay.com" }],
   },
   {
     title: "회사",

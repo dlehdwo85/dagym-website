@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { businessAreas } from "@/data/business";
+import { facilitySystem } from "@/data/facilitySystem";
 import type { MegaBusiness } from "@/components/layout/Header";
 import { photos } from "@/data/photos";
 import { businessPhoto } from "@/data/corporate";
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const megaBusiness: MegaBusiness[] = [
     ...businessAreas.filter((b) => b.slug !== "equipment").map((b) => toMega(b, "core1")),
     { href: "/hilink", no: "", title: "HILINK 플랫폼 구축 · 납품", en: "", line: "회원 · 출입 · 예약 · 정산 · 보고를 연결하는 자체 커뮤니티 운영 플랫폼", group: "core2" },
+    // 대표 12/21 '시설시스템사업부도 넣기' — 하이링크 지점 (안면인식 · CCTV · 주차관제)
+    { href: facilitySystem.href, no: "", title: facilitySystem.menuTitle, en: "", line: facilitySystem.menuLine, group: "systems", image: facilitySystem.menuImage },
     // 대표 12/21 '사업영역에 오드스테이 안 보임' — 향기사업부 브랜드 ODESTAY(바깥 사이트, 새 탭)
     { href: "https://www.odestay.com", no: "", title: "ODESTAY 공간 향기 관리", en: "", line: "매장 · 시설에 맞는 향기 기기 설치와 오일 보충 · 정기 점검(구독 · 렌탈)", group: "scent", external: true, image: { src: "/images/divisions/scent-lineup.webp", alt: "" } },
     ...businessAreas.filter((b) => b.slug === "equipment").map((b) => toMega(b, "support")),
