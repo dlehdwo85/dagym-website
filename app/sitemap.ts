@@ -9,7 +9,7 @@ import { getPosts, getProjects } from "@/lib/content";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
-  const staticRoutes = ["", "/company", "/business", "/hilink", "/cases", "/insight", "/contact", "/privacy", "/terms", ...(projects.length ? ["/projects"] : []), ...(PRESS.length ? ["/press"] : [])];
+  const staticRoutes = ["", "/company", "/business", "/business/facility-system", "/hilink", "/cases", "/insight", "/contact", "/privacy", "/terms", ...(projects.length ? ["/projects"] : []), ...(PRESS.length ? ["/press"] : [])];
 
   return [
     ...staticRoutes.map((path) => ({

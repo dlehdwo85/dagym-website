@@ -14,6 +14,7 @@ export const INQUIRY_TYPES = [
   { value: "corporate", label: "기업 · 호텔 · 복합시설" },
   { value: "sports", label: "스포츠시설 운영" },
   { value: "facility", label: "시설지원" },
+  { value: "systems", label: "시설시스템 (출입 · CCTV · 주차)" },
   { value: "etc", label: "기타" },
 ] as const;
 
@@ -81,6 +82,7 @@ export const SERVICES = [
   "회원관리",
   "출입관리",
   "안면인식 출입",
+  "CCTV · 주차관제",
   "시설예약",
   "결제 · 정산",
   "피트니스",
@@ -99,6 +101,7 @@ export const DEFAULT_SERVICES: Record<InquiryType, (typeof SERVICES)[number][]> 
   corporate: ["커뮤니티 위탁운영"],
   sports: ["피트니스"],
   facility: ["시설지원"],
+  systems: ["안면인식 출입", "CCTV · 주차관제"],
   etc: [],
 };
 

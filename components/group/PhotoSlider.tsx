@@ -25,6 +25,8 @@ type Props = {
   note?: string;
   sizes?: string;
   className?: string;
+  /** dark: 어두운 바탕 위(사진 이름 · 버튼을 밝게) */
+  tone?: "light" | "dark";
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -35,7 +37,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * - 움직임 줄이기 설정이면 자동 넘김을 끈다. 끝에서 처음으로 돌아갈 때는 사진을 훑지 않고 바로 바꾼다.
  * - 서버 · 클라이언트 DOM 구조는 같게 유지한다(hydration 오류 방지).
  */
-export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(min-width: 1024px) 58vw, 100vw", className }: Props) {
+export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(min-width: 1024px) 58vw, 100vw", className, tone = "light" }: Props) {
+  const dark = tone === "dark";
   const n = slides.length;
   const multi = n > 1;
   const [i, setI] = useState(0);
@@ -149,7 +152,9 @@ export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(mi
   };
 
   const cur = slides[i];
-  const btn = "grid size-9 place-items-center rounded-[4px] border border-line-strong text-ink transition-colors hover:border-ink";
+  const btn = dark
+    ? "grid size-9 place-items-center rounded-[4px] border border-white/35 text-white transition-colors hover:border-white"
+    : "grid size-9 place-items-center rounded-[4px] border border-line-strong text-ink transition-colors hover:border-ink";
 
   return (
     <div
@@ -216,12 +221,12 @@ export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(mi
         )}
       </div>
       <div className="mt-3.5 flex min-h-[2.25rem] flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <p className="min-w-0 flex-1 break-keep text-[0.9375rem] font-semibold text-ink" aria-live={multi && !running ? "polite" : "off"}>
+        <p className={cn("min-w-0 flex-1 break-keep text-[0.9375rem] font-semibold", dark ? "text-white/90" : "text-ink")} aria-live={multi && !running ? "polite" : "off"}>
           {cur.caption}
         </p>
         {multi ? (
           <div className="flex shrink-0 items-center gap-2">
-            <span className="mr-1 font-display text-sm tabular-nums text-muted">
+            <span className={cn("mr-1 font-display text-sm tabular-nums", dark ? "text-white/60" : "text-muted")}>
               {pad(i + 1)} / {pad(n)}
             </span>
             {auto && (
@@ -237,7 +242,7 @@ export function PhotoSlider({ slides, interval = 4500, label, note, sizes = "(mi
             </button>
           </div>
         ) : (
-          note && <p className="w-full text-sm text-muted sm:w-auto">{note}</p>
+          note && <p className={cn("w-full text-sm sm:w-auto", dark ? "text-white/60" : "text-muted")}>{note}</p>
         )}
       </div>
     </div>
