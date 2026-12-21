@@ -20,10 +20,10 @@ export const siteConfig = {
   title: "주식회사 다짐 공식 홈페이지 | 커뮤니티·피트니스 시설 위탁운영",
   shortTitle: "DAGYM",
   description:
-    "주식회사 다짐(DAGYM) 공식 홈페이지 — 공동주택·오피스텔·호텔·산업단지·피트니스 시설 위탁운영과 HILINK 기반 통합관리. 회사소개·사업영역·운영 사례·문의.",
+    "주식회사 다짐(DAGYM) 공식 홈페이지 — 공동주택·오피스텔·호텔·산업단지·피트니스 시설 위탁운영, 운영 플랫폼 HILINK, 안면인식·CCTV·주차관제 구축, 공간 향기 관리 ODESTAY. 회사소개·사업영역·운영 사례·문의.",
   /** 회사 설명(구조화 데이터용) — 홈 검색 설명과 분리 */
   orgDescription:
-    "주식회사 다짐은 공동주택·오피스텔·호텔·산업단지·피트니스 시설 위탁운영과 HILINK 기반 통합관리를 제공합니다.",
+    "주식회사 다짐은 공동주택·오피스텔·호텔·산업단지·피트니스 시설 위탁운영, 운영 플랫폼 HILINK 구축, 안면인식·CCTV·주차관제 구축, 공간 향기 관리(ODESTAY)를 제공합니다.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dagym-in.co.kr").replace(/\/$/, ""),
   locale: "ko_KR",
   tagline: "운영과 기술을 하나로.",

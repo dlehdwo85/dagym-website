@@ -92,24 +92,37 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* WHAT WE DO — 두 핵심사업 (상세는 /business · /hilink) */}
+      {/* WHAT WE DO — 네 사업 (대표 12/21) */}
       <section className="bg-mist py-24 lg:py-32" aria-labelledby="what-title">
         <div className="container-x">
           <SectionHeader id="what-title" eyebrow="WHAT WE DO" en="우리가 하는 일" title={whatWeDo.title} size="h2" />
-          <ul className="mt-14 grid gap-12 md:grid-cols-2 md:gap-10 lg:mt-16">
-            {whatWeDo.items.map((w, i) => (
-              <Reveal as="li" key={w.no} delay={i * 0.06} className="border-t-2 border-navy pt-7">
-                <p className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-accent">{w.no}</span>
-                  <span className="label-en text-steel">{w.en}</span>
-                </p>
-                <h3 className="t-h3 mt-3">{w.title}</h3>
-                <p className="t-body mt-3 max-w-md break-keep text-body">{w.body}</p>
-                <Link href={w.cta.href} className="group mt-6 inline-flex items-center gap-2 font-semibold text-navy">
-                  {w.cta.label} <ArrowRight className="btn-arrow size-4" aria-hidden />
-                </Link>
-              </Reveal>
-            ))}
+          <p className="t-lead mt-5 max-w-3xl break-keep text-body">{whatWeDo.lead}</p>
+          <ul className="mt-14 grid gap-12 sm:grid-cols-2 sm:gap-x-8 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
+            {whatWeDo.items.map((w, i) => {
+              const ext = "external" in w.cta && w.cta.external;
+              return (
+                <Reveal as="li" key={w.no} delay={i * 0.06} className="flex flex-col">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-fog">
+                    <Image src={w.image.src} alt={w.image.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: w.image.position }} />
+                  </div>
+                  <div className="mt-6 flex flex-1 flex-col border-t-2 border-navy pt-5">
+                    <p className="flex items-center gap-3">
+                      <span className="text-sm font-bold text-accent">{w.no}</span>
+                      <span className="label-en text-steel">{w.en}</span>
+                    </p>
+                    <h3 className="t-h4 mt-3 break-keep">{w.title}</h3>
+                    <p className="t-small mt-3 flex-1 break-keep text-body">{w.body}</p>
+                    <Link
+                      href={w.cta.href}
+                      {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group mt-5 inline-flex items-center gap-2 font-semibold text-navy"
+                    >
+                      {w.cta.label} <ArrowRight className="btn-arrow size-4" aria-hidden />
+                    </Link>
+                  </div>
+                </Reveal>
+              );
+            })}
           </ul>
           <p className="mt-14">
             <Link href="/projects" className="group inline-flex items-center gap-2 text-sm font-semibold text-steel hover:text-navy">
