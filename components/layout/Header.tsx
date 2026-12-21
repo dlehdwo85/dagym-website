@@ -15,7 +15,7 @@ import { PlatformIcon } from "@/components/ui/Logo";
 
 export type MegaBusiness = { href: string; no: string; title: string; en: string; line: string; group: "core1" | "core2" | "systems" | "scent" | "support"; image?: { src: string; alt: string }; external?: boolean };
 
-const groupLabel: Record<MegaBusiness["group"], string> = { core1: "CORE 01 · 커뮤니티 운영", core2: "CORE 02 · HILINK 플랫폼", systems: "시설시스템 · 하이링크 지점", scent: "공간 향기 · ODESTAY", support: "SUPPORTING SERVICE" };
+const groupLabel: Record<MegaBusiness["group"], string> = { core1: "CORE 01 · 커뮤니티 운영", core2: "CORE 02 · HILINK 플랫폼", systems: "CORE 03 · 시설시스템 · 하이링크 지점", scent: "CORE 04 · 공간 향기 · ODESTAY", support: "SUPPORTING SERVICE" };
 
 type Props = { business: MegaBusiness[] };
 
@@ -157,7 +157,7 @@ export function Header({ business }: Props) {
                 <div className="container-x grid grid-cols-12 gap-10 py-10">
                   <div className="col-span-3">
                     <p className="eyebrow">사업영역</p>
-                    <p className="mt-3 text-[1.375rem] font-bold leading-snug tracking-[-0.02em]">커뮤니티를 운영하고,<br />운영 플랫폼 · 보안 시스템과<br />공간 향기를 공급합니다.</p>
+                    <p className="mt-3 text-[1.375rem] font-bold leading-snug tracking-[-0.02em]">공간 운영부터 소프트웨어,<br />보안 시스템과<br />향기 관리까지.</p>
                     <Link href="/business" className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-navy">
                       사업영역 전체 보기 <ArrowRight className="btn-arrow size-4" aria-hidden />
                     </Link>

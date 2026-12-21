@@ -19,23 +19,42 @@ export const whyDagym = {
   ],
 };
 
-/** WHAT WE DO — 두 핵심사업만 (상세는 /business · /hilink) */
+/** WHAT WE DO — 네 사업 (대표 12/21: 운영부터 소프트웨어 · 보안 시스템 · 향기 관리까지 가진 회사로 보이게) */
 export const whatWeDo = {
-  title: "공간을 운영하고,\n운영을 시스템으로 연결합니다.",
+  title: "공간 운영부터 소프트웨어,\n보안 시스템과 향기 관리까지.",
+  lead: "시설을 직접 운영하며 쌓은 기준으로 소프트웨어를 만들고, 출입 · 보안 장비와 공간 향기까지 한 회사가 맡습니다.",
   items: [
     {
       no: "01",
-      en: "Community Operation",
-      title: "커뮤니티 시설 전문 위탁운영",
-      body: "공동주택 · 오피스텔 · 호텔 · 산업단지 · 민간 피트니스 등 커뮤니티와 피트니스 시설을 전문 인력과 본사 운영체계로 운영하고, 운영 컨설팅을 제공합니다.",
-      cta: { label: "사업영역 보기", href: "/business" },
+      en: "Facility Operation",
+      title: "시설 위탁운영",
+      body: "공동주택 · 오피스텔 · 호텔 · 산업단지 · 민간 피트니스 시설을 전문 인력과 본사 운영체계로 운영하고, 운영 컨설팅을 제공합니다.",
+      cta: { label: "위탁운영 보기", href: "/business" },
+      image: { src: "/images/divisions/ops-lounge.webp", alt: "다짐이 운영하는 단지의 커뮤니티 라운지", position: "center" },
     },
     {
       no: "02",
-      en: "HILINK Platform",
-      title: "커뮤니티 운영 플랫폼",
-      body: "회원 · 출입 · 예약 · 결제 · 운영 데이터를 하나의 시스템으로 연결합니다.",
+      en: "Software",
+      title: "운영 소프트웨어",
+      body: "입주민 커뮤니티 플랫폼 HILINK로 회원 · 출입 · 예약 · 결제를, 업무 플랫폼 work-in으로 회사 업무 · 일정을 연결합니다.",
       cta: { label: "HILINK 보기", href: "/hilink" },
+      image: { src: "/images/divisions/platform-hilink.webp", alt: "HILINK 입주민 앱 화면", position: "center top" },
+    },
+    {
+      no: "03",
+      en: "Facility System",
+      title: "출입 · 보안 시스템",
+      body: "안면인식 단말기 · 출입 게이트, CCTV, 주차관제 장비를 공급 · 설치하고 유지보수합니다. (하이링크 지점)",
+      cta: { label: "시설시스템 보기", href: "/business/facility-system" },
+      image: { src: "/images/divisions/sys-gate-v3.webp", alt: "안면인식 스피드 게이트 (예시 이미지)", position: "center" },
+    },
+    {
+      no: "04",
+      en: "Space Scent",
+      title: "공간 향기 관리 · ODESTAY",
+      body: "매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리합니다.",
+      cta: { label: "ODESTAY 보기", href: "https://www.odestay.com", external: true },
+      image: { src: "/images/divisions/scent-space-wall.webp", alt: "피트니스센터 안내데스크 옆 벽에 단 ODESTAY 벽걸이형 향기 기기 (시안 이미지)", position: "center" },
     },
   ],
 };
@@ -53,7 +72,7 @@ export const principles = {
 };
 
 /** 회사 개요 — 주요 사업 표기 */
-export const mainBusinessLine = "커뮤니티 시설 전문 위탁운영 · 커뮤니티 운영 플랫폼(HILINK) 구축 · 납품";
+export const mainBusinessLine = "시설 위탁운영 · 운영 소프트웨어(HILINK · work-in) · 안면인식 · CCTV · 주차관제 구축 · 공간 향기 관리(ODESTAY)";
 
 export const companyCta = {
   eyebrow: "다짐과 함께",

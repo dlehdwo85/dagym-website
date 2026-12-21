@@ -167,7 +167,12 @@ export const businessDivisions: BusinessDivision[] = [
     body: "매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리합니다.",
     items: ["공간 향기 관리", "기기 설치", "오일 보충 · 정기 점검", "구독 · 렌탈"],
     link: { label: "ODESTAY 사이트 보기", href: "https://www.odestay.com", external: true },
-    slides: [{ src: `${D}/scent-lineup.webp`, alt: "ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대", caption: "오드타워 · 오드월 블랙 · 오드월 화이트" }],
+    // 대표 12/21 '기기만 덩그러니' → 실제 공간에 설치한 모습을 먼저 보여 준다
+    slides: [
+      { src: `${D}/scent-space-wall.webp`, alt: "피트니스센터 안내데스크 옆 벽에 단 벽걸이형 향기 기기", caption: "벽걸이형 · 안내데스크 옆 벽" },
+      { src: `${D}/scent-space-stand.webp`, alt: "라운지 소파 옆에 세운 스탠드형 향기 기기", caption: "스탠드형 · 라운지" },
+      { src: `${D}/scent-lineup.webp`, alt: "ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대", caption: "오드타워 · 오드월 블랙 · 오드월 화이트" },
+    ],
     note: "제품 시안 이미지 · 실제와 다를 수 있음",
   },
 ];

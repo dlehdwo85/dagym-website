@@ -32,8 +32,8 @@ export default function BusinessPage() {
       <PageHero
         eyebrow="사업영역"
         en="Business"
-        title={"커뮤니티를 운영하고,\n운영 플랫폼을 공급합니다."}
-        description="다짐의 핵심사업은 커뮤니티 시설 전문 위탁운영과 커뮤니티 운영 플랫폼 HILINK 구축 · 납품입니다. 안면인식 출입 · CCTV · 주차관제를 구축하는 시설시스템사업부와 공간 향기 관리 브랜드 ODESTAY도 함께 운영합니다."
+        title={"공간 운영부터 소프트웨어,\n보안 시스템과 향기 관리까지."}
+        description="다짐은 커뮤니티 시설 위탁운영, 운영 플랫폼 HILINK 구축 · 납품, 안면인식 출입 · CCTV · 주차관제 구축, 공간 향기 관리 ODESTAY까지 네 가지 사업을 한 회사가 맡습니다."
         breadcrumbs={[{ name: "사업영역", path: "/business" }]}
       />
 
@@ -128,7 +128,7 @@ export default function BusinessPage() {
         <Link href={facilitySystem.href} className="group container-x grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
           <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3">
-              <span className="text-sm font-bold text-accent">SYSTEMS</span>
+              <span className="text-sm font-bold text-accent">CORE 03</span>
               <span className="label-en text-steel">{facilitySystem.unit}</span>
             </p>
             <h2 id="systems-title" className="t-section mt-3 transition-colors group-hover:text-navy">
@@ -160,7 +160,7 @@ export default function BusinessPage() {
         <div className="container-x grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
           <Reveal className="lg:col-span-7">
             <p className="flex items-center gap-3">
-              <span className="text-sm font-bold text-accent">SCENT</span>
+              <span className="text-sm font-bold text-accent">CORE 04</span>
               <span className="label-en text-steel">ODESTAY · Space Scent</span>
             </p>
             <h2 id="scent-title" className="t-section mt-3">
@@ -180,7 +180,7 @@ export default function BusinessPage() {
           </Reveal>
           <div className="lg:col-span-5">
             <ClipReveal className="aspect-[4/3] rounded-[4px] bg-mist">
-              <Image src="/images/divisions/scent-lineup.webp" alt="ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+              <Image src="/images/divisions/scent-space-stand.webp" alt="라운지 소파 옆에 세운 ODESTAY 스탠드형 향기 기기" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
             </ClipReveal>
             <p className="mt-3 text-xs text-steel">제품 시안 이미지 · 실제와 다를 수 있음</p>
           </div>
