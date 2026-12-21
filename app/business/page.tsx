@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "사업영역",
   description:
-    "주식회사 다짐의 사업영역 — 커뮤니티·피트니스 시설 위탁운영, 운영 컨설팅, 운영 플랫폼 HILINK 구축.",
+    "주식회사 다짐의 사업영역 — 커뮤니티·피트니스 시설 위탁운영, 운영 컨설팅, 운영 플랫폼 HILINK 구축, 공간 향기 관리 ODESTAY.",
   path: "/business",
 });
 
@@ -32,7 +32,7 @@ export default function BusinessPage() {
         eyebrow="사업영역"
         en="Business"
         title={"커뮤니티를 운영하고,\n운영 플랫폼을 공급합니다."}
-        description="다짐의 핵심사업은 커뮤니티 시설 전문 위탁운영과 커뮤니티 운영 플랫폼 HILINK 구축 · 납품, 두 가지입니다."
+        description="다짐의 핵심사업은 커뮤니티 시설 전문 위탁운영과 커뮤니티 운영 플랫폼 HILINK 구축 · 납품입니다. 공간 향기 관리 브랜드 ODESTAY도 함께 운영합니다."
         breadcrumbs={[{ name: "사업영역", path: "/business" }]}
       />
 
@@ -118,6 +118,38 @@ export default function BusinessPage() {
               <DemoPhone id="allServices" className="mt-10 w-[44%] max-w-[13rem]" sizes="(min-width: 1024px) 208px, 44vw" />
             </div>
             <p className="mt-4 text-xs text-white/45">HILINK 공개 데모</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 향기사업부 — ODESTAY (대표 12/21 '사업영역에 오드스테이 안 보임') */}
+      <section aria-labelledby="scent-title" className="border-b border-line bg-white">
+        <div className="container-x grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-24">
+          <Reveal className="lg:col-span-7">
+            <p className="flex items-center gap-3">
+              <span className="text-sm font-bold text-accent">SCENT</span>
+              <span className="label-en text-steel">ODESTAY · Space Scent</span>
+            </p>
+            <h2 id="scent-title" className="t-section mt-3">
+              공간 향기 관리 · ODESTAY
+            </h2>
+            <p className="t-lead mt-5 max-w-2xl text-body">매장과 시설에 맞는 향기 기기와 향을 정해 설치하고, 오일 보충과 점검을 정기 방문으로 관리합니다.</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {["공간 향기 관리", "기기 설치", "오일 보충 · 정기 점검", "구독 · 렌탈"].map((p) => (
+                <li key={p} className="rounded-[4px] bg-mist px-3 py-1.5 text-sm text-body">
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <a href="https://www.odestay.com" target="_blank" rel="noopener noreferrer" className="group mt-7 inline-flex items-center gap-2 font-semibold text-navy">
+              ODESTAY 사이트 보기 <ArrowRight className="btn-arrow size-4" aria-hidden />
+            </a>
+          </Reveal>
+          <div className="lg:col-span-5">
+            <ClipReveal className="aspect-[4/3] rounded-[4px] bg-mist">
+              <Image src="/images/divisions/scent-lineup.webp" alt="ODESTAY 향기 기기 — 타워형 1대와 벽걸이형 2대" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            </ClipReveal>
+            <p className="mt-3 text-xs text-steel">제품 시안 이미지 · 실제와 다를 수 있음</p>
           </div>
         </div>
       </section>

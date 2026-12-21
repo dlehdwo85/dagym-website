@@ -28,7 +28,7 @@ export const mainNav: NavItem[] = [
 export const footerNav: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "사업영역",
-    links: businessAreas.map((b) => ({ label: b.title, href: b.href })),
+    links: [...businessAreas.map((b) => ({ label: b.title, href: b.href })), { label: "ODESTAY 공간 향기 관리", href: "https://www.odestay.com" }],
   },
   {
     title: "회사",
@@ -36,7 +36,6 @@ export const footerNav: { title: string; links: { label: string; href: string }[
       { label: "회사소개", href: "/company" },
       { label: "운영 개선 사례", href: "/cases" },
       { label: "HILINK", href: "/hilink" },
-      { label: "ODESTAY 공간 향기", href: "https://www.odestay.com" },
       ...(hasProjects ? [{ label: "운영실적", href: "/projects" }] : []),
       { label: "자주 묻는 질문", href: "/insight" },
       ...(hasPress ? [{ label: "언론 보도", href: "/press" }] : []),
