@@ -19,6 +19,9 @@ export const groupHero = {
   ],
 };
 
+/** work-in(워크인) 서비스 주소 — 출시됨(대표 12/29) */
+export const WORKIN_URL = "https://www.work-in.dev";
+
 export type Division = {
   no: string;
   en: string;
@@ -53,7 +56,7 @@ export const divisions: Division[] = [
     lead: "다짐이 보유 · 운영하는 플랫폼으로 시설 운영과 회사 업무를 연결합니다.",
     units: [
       { name: "HILINK", body: "회원 · 출입 · 예약 · 결제를 연결하는 커뮤니티 운영 플랫폼", href: "/hilink", status: "live", logo: platformLogos.hilink },
-      { name: "work-in", body: "업무 · 일정 · 알림을 한 곳에서 관리하는 업무 플랫폼", status: "coming-soon", logo: platformLogos.workin },
+      { name: "work-in", body: "업무 · 일정 · 알림을 한 곳에서 관리하는 업무 플랫폼", href: WORKIN_URL, status: "live", logo: platformLogos.workin },
     ],
   },
 ];
@@ -77,7 +80,7 @@ export type Platform = {
   logo: string;
 };
 
-/** 플랫폼 — status 가 coming-soon 이면 링크 없이 "출시 예정"으로 표시 */
+/** 플랫폼 — status 가 coming-soon 이면 링크 없이 "출시 예정"으로 표시. work-in 은 출시(대표 12/29) — 바깥 주소(WORKIN_URL)로 새 창 연결 */
 export const platforms: Platform[] = [
   {
     name: "HILINK",
@@ -95,7 +98,8 @@ export const platforms: Platform[] = [
     tagline: "업무 · 일정 · 알림 플랫폼",
     body: "업무와 일정을 한 곳에서 관리하고, 필요한 시간에 정확히 알림을 받는 업무 플랫폼입니다.",
     features: ["음성으로 업무 등록", "정확한 시간 알림", "업무 = 일정 캘린더", "AI 정리 · 요약"],
-    status: "coming-soon",
+    status: "live",
+    href: WORKIN_URL,
     logo: platformLogos.workin,
   },
 ];

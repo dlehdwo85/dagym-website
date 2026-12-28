@@ -220,7 +220,7 @@ export function Header({ business }: Props) {
                           <span className="text-sm font-medium text-body">{p.tagline}</span>
                           {p.status === "coming-soon" && <span className="rounded-[2px] bg-accent-soft px-1.5 py-0.5 text-[11px] font-bold text-accent">출시 예정</span>}
                         </p>
-                        {p.status === "live" ? (
+                        {p.name === "HILINK" ? (
                           <ul>
                             {[
                               ["플랫폼 소개", "/hilink"],
@@ -234,6 +234,16 @@ export function Header({ business }: Props) {
                                 </Link>
                               </li>
                             ))}
+                          </ul>
+                        ) : p.href ? (
+                          <ul>
+                            <li className="border-b border-line">
+                              <a href={p.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-3.5 font-semibold hover:text-accent">
+                                {p.name} 바로가기
+                                <ArrowRight className="btn-arrow size-4 text-steel" aria-hidden />
+                              </a>
+                            </li>
+                            <li className="t-small py-3.5 text-body">{p.body}</li>
                           </ul>
                         ) : (
                           <p className="t-small py-3.5 text-body">{p.body}</p>
