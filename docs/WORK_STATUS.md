@@ -110,6 +110,7 @@
   (`components/group/GroupSections.tsx`, 데이터 `data/group.ts`). 메뉴 'HILINK' → '플랫폼'.
 - 워크인 표기는 **`work-in`** (대표 지시). `data/group.ts` `platforms` 에서 `status: "coming-soon"` →
   출시 시 `"live"` + `href` 만 넣으면 홈 · 메뉴가 '서비스 중'으로 바뀐다.
+- **12/29 work-in 출시 반영(대표 지시)**: `status: "live"` + `href: WORKIN_URL`(https://www.work-in.dev, 새 창). 머리 '플랫폼' 메뉴의 '출시 예정' 표시가 사라지고 'work-in 바로가기'가 생김. HILINK 전용 메뉴 · 데모 화면은 이름(`p.name`)으로 구분.
 - 로고: `public/images/brand/hilink-icon.png`(hilink-website 공식 앱 아이콘) ·
   `workin-icon.svg`(dagym-workspace 공식 아이콘). `PlatformIcon` (components/ui/Logo.tsx).
 - 하위 페이지: `PageHero` 를 네이비 기업형 밴드로 변경(문구 변경 없음), `/business/[slug]` Hero 동일 톤.

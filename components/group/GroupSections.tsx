@@ -112,7 +112,11 @@ export function BusinessStructure() {
                       );
                       return (
                         <li key={u.name} className="border-b border-line">
-                          {u.href ? (
+                          {u.href && /^https?:/.test(u.href) ? (
+                            <a href={u.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-4 hover:text-navy">
+                              {inner}
+                            </a>
+                          ) : u.href ? (
                             <Link href={u.href} className="group flex items-center justify-between gap-4 py-4 hover:text-navy">
                               {inner}
                             </Link>
@@ -223,7 +227,7 @@ export function PlatformSuite() {
                 <p className="t-body mt-5 break-keep text-white/75">{p.body}</p>
                 <ul className="mt-6 grid grid-cols-2 gap-3">
                   {p.features.map((f, fi) => {
-                    const Icon = p.status === "coming-soon" ? workinIcons[fi] : null;
+                    const Icon = p.name === "work-in" ? workinIcons[fi] : null;
                     return (
                       <li key={f} className="flex items-center gap-2.5 rounded-[4px] border border-line-dark px-3 py-3 text-sm font-semibold text-white/90">
                         {Icon ? <Icon className="size-4 shrink-0 text-accent-on-dark" aria-hidden /> : <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent-on-dark" />}
@@ -233,7 +237,11 @@ export function PlatformSuite() {
                   })}
                 </ul>
                 <div className="mt-auto pt-8">
-                  {p.href ? (
+                  {p.href && /^https?:/.test(p.href) ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 font-semibold text-white">
+                      {p.name} 바로가기 <ArrowRight className="btn-arrow size-4" aria-hidden />
+                    </a>
+                  ) : p.href ? (
                     <Link href={p.href} className="group inline-flex items-center gap-2 font-semibold text-white">
                       {p.name} 자세히 보기 <ArrowRight className="btn-arrow size-4" aria-hidden />
                     </Link>
@@ -242,13 +250,13 @@ export function PlatformSuite() {
                   )}
                 </div>
               </div>
-              {p.status === "live" && (
+              {p.name === "HILINK" && (
                 <div className="flex justify-center gap-4 border-t border-line-dark bg-white/[0.03] px-7 pt-8">
                   <DemoPhone id="community" className="-mb-24 w-[38%] max-w-[11rem] shadow-none" sizes="180px" />
                   <DemoPhone id="passes" className="-mb-24 mt-8 w-[38%] max-w-[11rem] shadow-none" sizes="180px" />
                 </div>
               )}
-              {p.status === "coming-soon" && (
+              {p.name === "work-in" && (
                 <ol className="grid gap-3 border-t border-line-dark bg-white/[0.03] px-7 py-8 sm:grid-cols-3 lg:py-10" aria-label="work-in 사용 흐름">
                   {[
                     ["말하기", "“내일 3시 거래처 미팅”"],
